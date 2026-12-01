@@ -8,7 +8,36 @@ from pathlib import Path  # Help to access the files in a folder
 
 
 # Correct folder name: lowercase artifacts
+# Get project directory
+BASE = Path(__file__).resolve().parent
+
+# Correct folder name
 ARTIFACTS = BASE / "artifacts"
+
+# Model and scaler file paths
+model_path = ARTIFACTS / "model.joblib"
+scaler_path = ARTIFACTS / "scaler.joblib"
+
+# Check files
+st.write("Project directory:", str(BASE))
+st.write("Artifacts folder exists:", ARTIFACTS.exists())
+
+if not ARTIFACTS.exists():
+    st.error("Artifacts folder not found!")
+    st.stop()
+
+if not model_path.exists() or not scaler_path.exists():
+    st.error("Model or scaler file is missing!")
+    st.stop()
+
+# Load model and scaler
+model = joblib.load(model_path)
+scaler_data = joblib.load(scaler_path)
+
+scaler = scaler_data["scaler"]
+scale_cols = scaler_data["cols_to_scale"]
+
+st.success("Model and scaler loaded successfully!")
 
 # Model and scaler file paths
 model_path = ARTIFACTS / "model.joblib"
