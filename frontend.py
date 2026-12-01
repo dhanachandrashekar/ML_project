@@ -5,22 +5,41 @@ import streamlit as st # To build the frontend
 from pathlib import Path  # Help to access the files in a folder
 
 
-BASE = Path(__file__).parent
-ARTIFACTS = BASE / "Artifacts"
+BASE = Path(__file__).resolve().parent
 
+# Correct folder name: lowercase artifacts
+ARTIFACTS = BASE / "artifacts"
+
+# Model and scaler file paths
+model_path = ARTIFACTS / "model.joblib"
+scaler_path = ARTIFACTS / "scaler.joblib"
+
+# Check project files
 st.write("Project directory:", str(BASE))
 st.write("Artifacts folder exists:", ARTIFACTS.exists())
 
-if ARTIFACTS.exists():
-    st.write("Files inside Artifacts:",
-             [f.name for f in ARTIFACTS.iterdir()])
-else:
+if not ARTIFACTS.exists():
     st.error("Artifacts folder not found!")
     st.stop()
 
-model = joblib.load(BASE/"artifacts"/"model.joblib")
+st.write("Files inside artifacts:", [f.name for f in ARTIFACTS.iterdir()])
 
-scaler_data = joblib.load(BASE/"artifacts"/"scaler.joblib")
+if not model_path.exists():
+    st.error("model.joblib file is missing!")
+    st.stop()
+
+if not scaler_path.exists():
+    st.error("scaler.joblib file is missing!")
+    st.stop()
+
+# Load model and scaler
+model = joblib.load(model_path)
+scaler_data = joblib.load(scaler_path)
+
+scaler = scaler_data["scaler"]
+scale_cols = scaler_data["cols_to_scale"]
+
+st.success("Model and scaler loaded successfully!")
 
 st.write("Model exists:", model_path.exists())
 st.write("Scaler exists:", scaler_path.exists())
