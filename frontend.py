@@ -5,7 +5,7 @@ import streamlit as st # To build the frontend
 from pathlib import Path  # Help to access the files in a folder
 
 
-BASE = Path(__file__).resolve().parent
+
 
 # Correct folder name: lowercase artifacts
 ARTIFACTS = BASE / "artifacts"
