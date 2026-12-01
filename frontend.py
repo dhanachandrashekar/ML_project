@@ -4,11 +4,32 @@ import pandas as pd  # Receive user input in dataframe format
 import streamlit as st # To build the frontend 
 from pathlib import Path  # Help to access the files in a folder
 
-# BASE = ML-Project
-BASE = Path(__file__).parent # To get the path of parent folder
- 
-# Download the model using joblib
-model = joblib.load(BASE/"Artifacts"/"model.joblib")
+
+BASE = Path(__file__).parent
+ARTIFACTS = BASE / "Artifacts"
+
+st.write("Project directory:", str(BASE))
+st.write("Artifacts folder exists:", ARTIFACTS.exists())
+
+if ARTIFACTS.exists():
+    st.write("Files inside Artifacts:",
+             [f.name for f in ARTIFACTS.iterdir()])
+else:
+    st.error("Artifacts folder not found!")
+    st.stop()
+
+model_path = ARTIFACTS / "model.joblib"
+scaler_path = ARTIFACTS / "scaler.joblib"
+
+st.write("Model exists:", model_path.exists())
+st.write("Scaler exists:", scaler_path.exists())
+
+if not model_path.exists() or not scaler_path.exists():
+    st.error("Model or scaler file is missing!")
+    st.stop()
+
+model = joblib.load(model_path)
+scaler_data = joblib.load(scaler_path)
 
 # Download the scaler_data = scaler & cols_to_scale
 scaler_data = joblib.load(BASE/"Artifacts"/"scaler.joblib")
