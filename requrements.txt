@@ -1,7 +1,7 @@
-joblib
 streamlit
-xgboost
+joblib
 scikit-learn
+xgboost
 pandas
 numpy
 
