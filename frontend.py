@@ -18,8 +18,9 @@ else:
     st.error("Artifacts folder not found!")
     st.stop()
 
-model_path = ARTIFACTS / "model.joblib"
-scaler_path = ARTIFACTS / "scaler.joblib"
+model = joblib.load(BASE/"artifacts"/"model.joblib")
+
+scaler_data = joblib.load(BASE/"artifacts"/"scaler.joblib")
 
 st.write("Model exists:", model_path.exists())
 st.write("Scaler exists:", scaler_path.exists())
