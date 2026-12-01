@@ -81,7 +81,7 @@ model = joblib.load(model_path)
 scaler_data = joblib.load(scaler_path)
 
 # Download the scaler_data = scaler & cols_to_scale
-scaler_data = joblib.load(BASE/"Artifacts"/"scaler.joblib")
+
 
 scaler = scaler_data["scaler"]
 scale_cols = scaler_data["cols_to_scale"]
